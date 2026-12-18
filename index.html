@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon site</title>
+<meta name="description" content="Description courte de votre site.">
+<style>
+  :root {
+    --fond: #eef2f1;
+    --encre: #1c2b33;
+    --accent: #1f4e8c;
+    --doux: #c9dcd6;
+    --blanc: #ffffff;
+    --titres: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 1.0625rem/1.65 var(--texte);
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .conteneur { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  header { border-bottom: 1px solid var(--doux); }
+  header .conteneur {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    align-items: center; justify-content: space-between;
+    padding-top: 1rem; padding-bottom: 1rem;
+  }
+  .logo { font-family: var(--titres); font-size: 1.25rem; font-weight: 700; text-decoration: none; color: var(--encre); }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { color: var(--encre); text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hero { padding: 6rem 0 5rem; }
+  .hero h1 {
+    font-family: var(--titres);
+    font-size: clamp(2.5rem, 7vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+    max-width: 14ch;
+  }
+  .hero p { max-width: 38rem; margin: 0 0 2rem; font-size: 1.2rem; }
+  .bouton {
+    display: inline-block; padding: .85rem 1.6rem;
+    background: var(--accent); color: var(--blanc);
+    text-decoration: none; font-weight: 600; border-radius: 4px;
+  }
+  .bouton:hover { background: #173d6e; }
+
+  section { padding: 4rem 0; border-top: 1px solid var(--doux); }
+  h2 { font-family: var(--titres); font-size: 2rem; margin: 0 0 1.5rem; }
+  .colonnes { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .colonnes p { margin: 0 0 1rem; max-width: 40rem; }
+
+  .liste { list-style: none; margin: 0; padding: 0; }
+  .liste li { padding: 1.25rem 0; border-bottom: 1px solid var(--doux); }
+  .liste li:first-child { border-top: 1px solid var(--doux); }
+  .liste strong { display: block; font-family: var(--titres); font-size: 1.25rem; }
+
+  form { display: grid; gap: 1rem; max-width: 34rem; }
+  label { display: grid; gap: .35rem; font-weight: 600; }
+  input, textarea {
+    font: inherit; padding: .7rem .8rem;
+    border: 1px solid #8ca59d; border-radius: 4px; background: var(--blanc);
+  }
+  form .bouton { border: 0; cursor: pointer; font: inherit; font-weight: 600; justify-self: start; }
+
+  footer { padding: 2rem 0; border-top: 1px solid var(--doux); font-size: .95rem; }
+
+  @media (max-width: 40rem) {
+    .colonnes { grid-template-columns: 1fr; }
+    .hero { padding: 3.5rem 0 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteneur">
+    <a class="logo" href="#haut">Mon site</a>
+    <nav aria-label="Navigation principale">
+      <a href="#apropos">À propos</a>
+      <a href="#activites">Activités</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="hero">
+    <div class="conteneur">
+      <h1>Un titre qui dit ce que vous faites</h1>
+      <p>Une ou deux phrases pour expliquer à qui vous vous adressez et ce que vous leur apportez.</p>
+      <a class="bouton" href="#contact">Me contacter</a>
+    </div>
+  </div>
+
+  <section id="apropos">
+    <div class="conteneur colonnes">
+      <h2>À propos</h2>
+      <div>
+        <p>Présentez-vous en quelques lignes : qui vous êtes, ce qui vous motive, votre parcours.</p>
+        <p>Ajoutez ici ce qui vous distingue, en termes simples.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="activites">
+    <div class="conteneur colonnes">
+      <h2>Activités</h2>
+      <ul class="liste">
+        <li><strong>Première activité</strong>Une phrase pour la décrire.</li>
+        <li><strong>Deuxième activité</strong>Une phrase pour la décrire.</li>
+        <li><strong>Troisième activité</strong>Une phrase pour la décrire.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="conteneur colonnes">
+      <h2>Contact</h2>
+      <form action="mailto:votre@email.fr" method="post" enctype="text/plain">
+        <label>Nom <input type="text" name="nom" required></label>
+        <label>Adresse e-mail <input type="email" name="email" required></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="bouton" type="submit">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="conteneur">© 2026 Mon site</div>
+</footer>
+
+</body>
+</html>
